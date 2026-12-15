@@ -1,0 +1,40 @@
+#include <stdio.h>
+
+int main() {
+    char studentName[100];
+    char bookName[100];
+    int daysLate;
+    int finePerDay = 0;
+    int totalFine = 0;
+
+    printf("Enter student's name: ");
+    scanf(" %[^\n]", studentName);
+
+    printf("Enter book name: ");
+    scanf(" %[^\n]", bookName);
+
+    printf("Enter number of days late: ");
+    scanf("%d", &daysLate);
+
+    if (daysLate <= 0) {
+        finePerDay = 0;
+        totalFine = 0;
+    } else if (daysLate <= 5) {
+        finePerDay = 2;
+        totalFine = daysLate * finePerDay;
+    } else if (daysLate <= 10) {
+        finePerDay = 5;
+        totalFine = daysLate * finePerDay;
+    } else {
+        finePerDay = 10;
+        totalFine = daysLate * finePerDay;
+    }
+
+    printf("\n--- Library Fine Summary ---\n");
+    printf("Student Name : %s\n", studentName);
+    printf("Book Name    : %s\n", bookName);
+    printf("Days Late    : %d\n", daysLate);
+    printf("Total Fine   : ₹%d\n", totalFine);
+
+    return 0;
+}
